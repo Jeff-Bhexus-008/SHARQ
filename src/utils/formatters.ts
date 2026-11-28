@@ -40,7 +40,13 @@ export function parseVideoTime(value: string): number {
 
 export function toTimeLabel(seconds: number): string {
   const safe = Number.isFinite(seconds) ? Math.max(0, Math.floor(seconds)) : 0
-  const minutes = Math.floor(safe / 60)
-  const secs = safe % 60
-  return `${minutes}:${secs.toString().padStart(2, '0')}`
+  const hours = Math.floor(safe / 3600)
+  const minutes = Math.floor((safe % 3600) / 60)
+  const secs = (safe % 60).toString().padStart(2, '0')
+
+  if (hours > 0) {
+    return `${hours}:${minutes.toString().padStart(2, '0')}:${secs}`
+  }
+
+  return `${minutes}:${secs}`
 }
