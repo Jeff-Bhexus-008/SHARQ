@@ -1,4 +1,4 @@
-import { creators, videos } from '../data/mockData'
+import { creators, videos } from '../data/mockData.ts'
 import type { Video } from '../types'
 
 export function getVideoById(videoId: string): Video | undefined {
@@ -20,5 +20,9 @@ export function getRelatedVideos(currentVideoId: string, category: string) {
     (video) => video.id !== currentVideoId,
   )
 
-  return sameCategoryVideos.length > 0 ? sameCategoryVideos.slice(0, 4) : videos.slice(0, 4)
+  if (sameCategoryVideos.length > 0) {
+    return sameCategoryVideos.slice(0, 4)
+  }
+
+  return videos.filter((video) => video.id !== currentVideoId).slice(0, 4)
 }
